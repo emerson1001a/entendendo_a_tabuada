@@ -12,8 +12,8 @@
     body{
       margin:0; min-height:100vh;
       display:flex; align-items:center; justify-content:center;
-      background: linear-gradient(135deg, var(--bg1), var(--bg2));
-      padding:16px; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      padding:16px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--text);
     }
     .app{
@@ -33,7 +33,6 @@
       align-items:start;
     }
     #field1{grid-area:field1} #field2{grid-area:field2} #field3{grid-area:field3}
-
     @media(max-width:820px){
       .controls{grid-template-columns:1fr;grid-template-areas:"field1""field2""field3";}
     }
@@ -68,15 +67,6 @@
       border-radius:10px;cursor:pointer;
     }
     .emoji-btn.on{outline:2px solid var(--accent)}
-
-    .custom-emoji{
-      display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center
-    }
-    .custom-emoji input{
-      flex:1;min-width:120px;padding:8px;
-      border-radius:10px;border:1px solid var(--border);
-      font-size:16px;text-align:center;
-    }
 
     .area{
       margin-top:16px;border:1px dashed var(--border);
@@ -118,10 +108,6 @@
       <div class="field" id="field3">
         <div class="label">3) Emoji</div>
         <div class="emoji-grid" id="emojiGrid"></div>
-        <div class="custom-emoji">
-          <input id="customEmoji" type="text" maxlength="4" placeholder="Digite emoji" />
-          <button class="btn small secondary" id="useCustom">Usar</button>
-        </div>
       </div>
     </div>
 
@@ -134,7 +120,8 @@
 
   <script>
     const state={a:2,b:3,emoji:"🍎"};
-    const EMOJIS=["🍎","🍌","🍇","🍉","🍓","🍒","🍑","🥑","🧁","🍪","🍕","🍔","🍟","🌮","🥚","⚽","🏀","⭐","🌟","🚗","🚀"];
+    // Metade dos emojis originais — mais simples para crianças
+    const EMOJIS=["🍎","🍌","🍇","🍓","🍕","🍪","⚽","⭐","🚗","🚀"];
     const $=id=>document.getElementById(id);
 
     function renderOperation(){
@@ -201,11 +188,6 @@
     function highlightEmoji(){
       [...$("emojiGrid").children].forEach(b=>b.classList.toggle("on",b.textContent===state.emoji));
     }
-
-    $("useCustom").addEventListener("click",()=>{
-      const v=$("customEmoji").value.trim();
-      if(v){state.emoji=v;renderGroups();highlightEmoji();}
-    });
 
     mountPickersOnce();
     mountEmojiOnce();
