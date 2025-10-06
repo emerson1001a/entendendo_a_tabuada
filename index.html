@@ -10,53 +10,95 @@
       --title:#6b21a8; --accent:#2563eb; --ok:#16a34a; --text:#334155;
     }
     body{
-      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-      background: linear-gradient(135deg, var(--bg1), var(--bg2)); padding:16px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text);
+      margin:0; min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      padding:16px; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
     }
-    .app{ width:100%; max-width:980px; background:var(--card); border:4px solid #d8b4fe;
-      border-radius:22px; box-shadow: 0 16px 40px rgba(0,0,0,.08); padding:18px; }
-    h1{ margin:0 0 6px; color:var(--title); font-size: clamp(22px, 3.2vw, 34px) }
-    .subtitle{ margin:0 0 10px; font-size:13px; opacity:.9 }
+    .app{
+      width:100%; max-width:960px; background:var(--card);
+      border:4px solid #d8b4fe; border-radius:22px;
+      box-shadow:0 12px 32px rgba(0,0,0,.08);
+      padding:20px; overflow:hidden;
+    }
+    h1{margin:0 0 6px;color:var(--title);font-size:clamp(22px,4vw,34px);text-align:center}
+    .subtitle{text-align:center;margin:0 0 14px;font-size:clamp(13px,2.5vw,15px);opacity:.9}
 
-    /* Layout: 1/2 empilhados à esquerda; 3 ocupa a direita inteira */
     .controls{
-      display:grid; gap:10px;
-      grid-template-columns: 1.05fr 1.6fr; grid-template-rows:auto auto;
-      grid-template-areas:"field1 field3""field2 field3"; align-items:start;
+      display:grid;gap:10px;
+      grid-template-columns:1.1fr 1.6fr;
+      grid-template-rows:auto auto;
+      grid-template-areas:"field1 field3" "field2 field3";
+      align-items:start;
     }
-    #field1{ grid-area: field1 } #field2{ grid-area: field2 } #field3{ grid-area: field3 }
-    @media (max-width:820px){ .controls{ grid-template-columns:1fr; grid-template-areas:"field1""field2""field3"; } }
+    #field1{grid-area:field1} #field2{grid-area:field2} #field3{grid-area:field3}
 
-    .field{ border:1px solid var(--border); border-radius:14px; padding:8px 10px; background:#fafafa }
-    .label{ font-size:11px; font-weight:700; text-transform:uppercase; color:#64748b }
-    .pickers{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px }
+    @media(max-width:820px){
+      .controls{grid-template-columns:1fr;grid-template-areas:"field1""field2""field3";}
+    }
 
-    .btn{ border:0; border-radius:12px; padding:8px 12px; cursor:pointer; background:#e9d5ff;
-      font-weight:700; color:#3b0764; transition:.15s }
-    .btn.on{ background:#7c3aed; color:#fff }
-    .btn.secondary{ background:#dbeafe; color:#1e3a8a } .btn.secondary.on{ background:#2563eb; color:#fff }
-    .btn.small{ padding:6px 10px; font-size:14px }
+    .field{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px;
+      background:#fafafa;
+    }
+    .label{font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b}
+    .pickers{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
 
-    /* Emojis mais espalhados */
-    .emoji-grid{ display:grid; gap:6px; margin-top:6px; grid-template-columns: repeat(auto-fit, minmax(42px, 1fr)); }
-    .emoji-btn{ font-size:22px; padding:6px 0; background:#fff; border:1px solid var(--border);
-      border-radius:10px; cursor:pointer }
-    .emoji-btn.on{ outline:2px solid var(--accent) }
+    .btn{
+      border:0;border-radius:12px;padding:10px 14px;cursor:pointer;
+      background:#e9d5ff;font-weight:700;color:#3b0764;
+      transition:.15s;font-size:clamp(14px,3vw,16px);flex:1 1 50px;
+    }
+    .btn.on{background:#7c3aed;color:#fff}
+    .btn.secondary{background:#dbeafe;color:#1e3a8a}
+    .btn.secondary.on{background:#2563eb;color:#fff}
+    .btn.small{padding:8px 12px;font-size:clamp(13px,2.8vw,15px)}
 
-    .custom-emoji{ display:flex; gap:8px; margin-top:6px }
-    .custom-emoji input{ flex:1; padding:8px; border-radius:10px; border:1px solid var(--border); font-size:16px }
+    .emoji-grid{
+      display:grid;gap:8px;margin-top:8px;
+      grid-template-columns:repeat(auto-fit,minmax(50px,1fr));
+    }
+    .emoji-btn{
+      font-size:clamp(22px,5vw,28px);
+      padding:8px 0;background:#fff;
+      border:1px solid var(--border);
+      border-radius:10px;cursor:pointer;
+    }
+    .emoji-btn.on{outline:2px solid var(--accent)}
 
-    .area{ margin-top:12px; border:1px dashed var(--border); border-radius:16px; padding:10px; background:#fff }
-    .operation{ font-size: clamp(18px, 2.6vw, 26px); font-weight:800; text-align:center }
-    .result{ text-align:center; margin-top:2px; font-weight:700; color:var(--ok); font-size:14px }
+    .custom-emoji{
+      display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center
+    }
+    .custom-emoji input{
+      flex:1;min-width:120px;padding:8px;
+      border-radius:10px;border:1px solid var(--border);
+      font-size:16px;text-align:center;
+    }
 
-    .groups{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; align-items:center }
-    .group{ border:1px solid var(--border); border-radius:12px; padding:6px 8px; min-width:110px; background:#ffffff }
-    .group-title{ margin:0 0 4px; font-size:11px; text-align:center; color:#475569 }
-    .items{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px }
-    .item{ font-size:26px }
-    .plus{ font-size:28px; font-weight:800; color:#9333ea; margin:0 4px }
+    .area{
+      margin-top:16px;border:1px dashed var(--border);
+      border-radius:16px;padding:12px;background:#fff;
+    }
+    .operation{text-align:center;font-weight:800;
+      font-size:clamp(20px,5vw,28px);margin-bottom:4px}
+    .result{text-align:center;font-weight:700;color:var(--ok);font-size:clamp(13px,2.8vw,15px)}
+
+    .groups{
+      display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;
+      align-items:center;
+    }
+    .group{
+      border:1px solid var(--border);border-radius:12px;
+      padding:8px;min-width:clamp(90px,28%,140px);
+      background:#ffffff;flex:1 1 120px;
+    }
+    .group-title{margin:0 0 4px;font-size:11px;text-align:center;color:#475569}
+    .items{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+    .item{font-size:clamp(22px,5vw,28px)}
+    .plus{font-size:28px;font-weight:800;color:#9333ea;margin:0 4px}
   </style>
 </head>
 <body>
@@ -93,70 +135,78 @@
   <script>
     const state={a:2,b:3,emoji:"🍎"};
     const EMOJIS=["🍎","🍌","🍇","🍉","🍓","🍒","🍑","🥑","🧁","🍪","🍕","🍔","🍟","🌮","🥚","⚽","🏀","⭐","🌟","🚗","🚀"];
+    const $=id=>document.getElementById(id);
 
-    const $ = (id)=>document.getElementById(id);
-
-    /* -------- Renderização -------- */
     function renderOperation(){
       $("operation").textContent=`${state.a} × ${state.b} = ${state.a*state.b}`;
       $("resultHint").textContent=`Visual: ${state.a} grupos de ${state.b}`;
     }
     function renderGroups(){
       const c=$("groups"); c.innerHTML="";
-      for(let g=1; g<=state.a; g++){
+      for(let g=1;g<=state.a;g++){
         const card=document.createElement("div");
         card.className="group";
-        const title=document.createElement("p"); title.className="group-title"; title.textContent=`Grupo ${g}`;
-        const items=document.createElement("div"); items.className="items";
-        for(let i=0;i<state.b;i++){const s=document.createElement("span"); s.className="item"; s.textContent=state.emoji; items.appendChild(s);}
-        card.appendChild(title); card.appendChild(items);
+        const title=document.createElement("p");
+        title.className="group-title";
+        title.textContent=`Grupo ${g}`;
+        const items=document.createElement("div");
+        items.className="items";
+        for(let i=0;i<state.b;i++){
+          const s=document.createElement("span");
+          s.className="item";
+          s.textContent=state.emoji;
+          items.appendChild(s);
+        }
+        card.appendChild(title);
+        card.appendChild(items);
         c.appendChild(card);
-        if(g<state.a){ const plus=document.createElement("span"); plus.className="plus"; plus.textContent="+"; c.appendChild(plus); }
+        if(g<state.a){
+          const plus=document.createElement("span");
+          plus.className="plus";
+          plus.textContent="+";
+          c.appendChild(plus);
+        }
       }
     }
 
-    /* -------- Pickers (criados 1 vez) -------- */
     function mountPickersOnce(){
-      const t=$("tabuada"), m=$("multiplicador");
+      const t=$("tabuada"),m=$("multiplicador");
       for(let i=1;i<=10;i++){
         const bt=document.createElement("button");
-        bt.className="btn small"; bt.textContent=i;
-        bt.addEventListener("click", ()=>{ state.a=i; renderOperation(); renderGroups(); highlightPickers(); });
+        bt.className="btn small";bt.textContent=i;
+        bt.addEventListener("click",()=>{state.a=i;renderOperation();renderGroups();highlightPickers();});
         t.appendChild(bt);
-
         const bm=document.createElement("button");
-        bm.className="btn small secondary"; bm.textContent=i;
-        bm.addEventListener("click", ()=>{ state.b=i; renderOperation(); renderGroups(); highlightPickers(); });
+        bm.className="btn small secondary";bm.textContent=i;
+        bm.addEventListener("click",()=>{state.b=i;renderOperation();renderGroups();highlightPickers();});
         m.appendChild(bm);
       }
       highlightPickers();
     }
     function highlightPickers(){
-      [...$("tabuada").children].forEach(b=> b.classList.toggle("on", Number(b.textContent)===state.a));
-      [...$("multiplicador").children].forEach(b=> b.classList.toggle("on", Number(b.textContent)===state.b));
+      [...$("tabuada").children].forEach(b=>b.classList.toggle("on",Number(b.textContent)===state.a));
+      [...$("multiplicador").children].forEach(b=>b.classList.toggle("on",Number(b.textContent)===state.b));
     }
 
-    /* -------- Emojis (criados 1 vez) -------- */
     function mountEmojiOnce(){
       const grid=$("emojiGrid");
       EMOJIS.forEach(e=>{
         const b=document.createElement("button");
-        b.className="emoji-btn"; b.textContent=e;
-        b.addEventListener("click", ()=>{ state.emoji=e; renderGroups(); highlightEmoji(); });
+        b.className="emoji-btn";b.textContent=e;
+        b.addEventListener("click",()=>{state.emoji=e;renderGroups();highlightEmoji();});
         grid.appendChild(b);
       });
       highlightEmoji();
     }
     function highlightEmoji(){
-      [...$("emojiGrid").children].forEach(b=> b.classList.toggle("on", b.textContent===state.emoji));
+      [...$("emojiGrid").children].forEach(b=>b.classList.toggle("on",b.textContent===state.emoji));
     }
 
-    $("useCustom").addEventListener("click", ()=>{
+    $("useCustom").addEventListener("click",()=>{
       const v=$("customEmoji").value.trim();
-      if(v){ state.emoji=v; renderGroups(); highlightEmoji(); }
+      if(v){state.emoji=v;renderGroups();highlightEmoji();}
     });
 
-    // Inicialização
     mountPickersOnce();
     mountEmojiOnce();
     renderOperation();
